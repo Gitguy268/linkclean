@@ -39,7 +39,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Collect the site
+        run: scripts/site.sh _site
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --exclude 'gitguy268\.github\.io/linkclean' --exclude 'github\.com/Gitguy268/linkclean/(issues/new|security/advisories/new|releases)' README.md CONTRIBUTING.md SECURITY.md NOTICE site/index.html
+          args: --no-progress --exclude 'gitguy268\.github\.io/linkclean' --exclude 'github\.com/Gitguy268/linkclean/(issues/new|security/advisories/new|releases)' README.md CONTRIBUTING.md SECURITY.md NOTICE _site/index.html

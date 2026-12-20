@@ -1,4 +1,4 @@
-"""Write Tests/fixtures/parity.json: token ids and INT8 probabilities from Python for every
+"""Write Tests/fixtures/parity.json: token ids and FP32 probabilities from Python for every
 parameter of browser-guard's hand-written URLs. The Swift tests must reproduce them.
 
     python scripts/make_fixture.py path/to/browser-guard   # in browser-guard's Python environment
@@ -18,7 +18,7 @@ from train import url_ids  # noqa: E402  the encoding the model was trained on
 
 model = ROOT / "Vendor/url_cleaner"
 tok = AutoTokenizer.from_pretrained(BG / "models/url_cleaner")
-sess = ort.InferenceSession(str(model / "url_cleaner_int8.onnx"), providers=["CPUExecutionProvider"])
+sess = ort.InferenceSession(str(model / "url_cleaner.onnx"), providers=["CPUExecutionProvider"])
 
 urls = [json.loads(l)["url"] for f in ("real_urls_dev.jsonl", "real_urls_test.jsonl") for l in open(BG / "data" / f)]
 urls += [r["text"] for r in json.load(open(BG / "js/fixtures/parity.json"))["url"]]

@@ -12,7 +12,7 @@ Copy a link. The trackers go, the link stays.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/panel-dark.png">
-  <img src="assets/panel-light.png" width="320" alt="The LinkClean menu: 1,284 trackers removed, the latest link youtube.com/watch with si removed, Undo and Copy, and three earlier links">
+  <img src="assets/panel-light.png" width="320" alt="The LinkClean menu: 1,284 trackers removed, the latest link, youtube.com/watch, with si removed, Undo and Copy, and three earlier links">
 </picture>
 
 </div>
@@ -34,7 +34,7 @@ With Homebrew:
 brew install --cask gitguy268/tap/linkclean
 ```
 
-Or download `LinkClean-0.1.0-macos-arm64.zip` from [Releases](https://github.com/Gitguy268/linkclean/releases), unzip it and move LinkClean to Applications. The app is signed ad hoc, not notarised, so macOS blocks it the first time. Open System Settings, go to Privacy & Security and click Open Anyway. The Homebrew cask takes care of that for you.
+Or download `LinkClean-0.1.0-macos-arm64.zip` (133 MB, most of it the model and ONNX Runtime) from [Releases](https://github.com/Gitguy268/linkclean/releases), unzip it and move LinkClean to Applications. The app is signed ad hoc, not notarised, so macOS blocks it the first time. Open System Settings, go to Privacy & Security and click Open Anyway. The Homebrew cask takes care of that for you.
 
 LinkClean shows a link in the menu bar. Click it to see what was removed, undo a clean, pause it or have it open at login.
 
@@ -45,7 +45,7 @@ You need an Apple silicon Mac with macOS 14 or later and the Command Line Tools 
 
 ```sh
 git clone https://github.com/Gitguy268/linkclean && cd linkclean
-scripts/fetch.sh      # ONNX Runtime 1.32.0 and the model, about 80 MB, sha256-checked
+scripts/fetch.sh      # ONNX Runtime 1.32.0 and the model, about 180 MB, sha256-checked
 swift test
 scripts/bundle.sh     # dist/LinkClean.app and the zip
 open dist/LinkClean.app
@@ -73,7 +73,9 @@ open dist/LinkClean.app
 | `Sources/LinkClean/` | The SwiftUI menu bar app |
 | `Tests/fixtures/parity.json` | Token ids and scores from Python for 505 parameters of real links |
 
-Each parameter gets its own model run. The INT8 model quantizes activations over the whole batch, so in one batch a parameter's score moved with its neighbours, by up to 0.08 on Browser Guard's real links. Run alone, every score matches Python within 0.001.
+LinkClean ships the FP32 model (128 MB), not the 4× smaller INT8 file. INT8 matched Python on my M4, but on GitHub's Apple silicon runners it scored 91 of the 505 test parameters differently, some by 0.99: ONNX Runtime picks its INT8 kernels by CPU. FP32 gives the same scores on both, and on Apple silicon it is no slower.
+
+Each parameter gets its own model run, so its score never depends on the other parameters in the link.
 
 </details>
 
@@ -85,7 +87,7 @@ Each parameter gets its own model run. The INT8 model quantizes activations over
 
 ## Results
 
-The model's own scores, from [Browser Guard](https://github.com/Gitguy268/browser-guard#results). The real-world test set is 57 links that I wrote by hand and that the model never saw in training. INT8, the file LinkClean ships, scores the same as FP32 on it.
+The model's own scores, from [Browser Guard](https://github.com/Gitguy268/browser-guard#results). The real-world test set is 57 links that I wrote by hand and that the model never saw in training. LinkClean ships the FP32 file these scores come from.
 
 | On the real test set | Score |
 |---|---|
@@ -101,10 +103,10 @@ What I tested in LinkClean itself on 2026-12-20, on a MacBook Air M4 with macOS 
 | Tested | Result |
 |---|---|
 | Token ids against the Python tokenizer, 505 parameters | all equal |
-| Scores against Python ONNX Runtime | all within 0.001 |
+| Scores against Python ONNX Runtime, on the M4 and on GitHub's macOS runner | all within 0.001 |
 | Browser Guard's own keep and clean cases | same results |
 | A copied tracker link | cleaned |
-| 30 copied links, time to cleaned clipboard | median 171 ms, 95th percentile 191 ms (includes the 0.3 s check) |
+| 30 copied links, time to cleaned clipboard | median 175 ms, 95th percentile 192 ms (includes the 0.3 s check) |
 | A copy marked as from a password manager | left alone |
 | A link inside a sentence | left alone |
 

@@ -15,7 +15,7 @@ The model itself lives in [browser-guard](https://github.com/Gitguy268/browser-g
 You need an Apple silicon Mac with macOS 14 or later and the Xcode Command Line Tools (`xcode-select --install`).
 
 1. Fork the repository and create a branch from `main`.
-2. Download ONNX Runtime and the model (about 80 MB, every file is checked against a pinned sha256):
+2. Download ONNX Runtime and the model (about 180 MB, every file is checked against a pinned sha256):
 
    ```sh
    scripts/fetch.sh

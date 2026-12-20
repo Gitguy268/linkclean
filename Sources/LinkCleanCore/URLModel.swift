@@ -18,7 +18,7 @@ public final class URLModel {
     private let inputNames = [UnsafePointer(strdup("input_ids")), UnsafePointer(strdup("attention_mask"))]
     private let outputNames = [UnsafePointer(strdup("logits"))]
 
-    /// `directory` holds url_cleaner_int8.onnx, tokenizer.json and guard.json from Lucasgitguy-co/browser-guard.
+    /// `directory` holds url_cleaner.onnx, tokenizer.json and guard.json from Lucasgitguy-co/browser-guard.
     public init(directory: URL, threads: Int32 = 4) throws {
         guard let api = OrtGetApiBase()?.pointee.GetApi(UInt32(ORT_API_VERSION)) else {
             throw ModelError(description: "ONNX Runtime \(ORT_API_VERSION) is not available")
@@ -35,7 +35,7 @@ public final class URLModel {
         defer { a.ReleaseSessionOptions(options) }
         try check(a.SetIntraOpNumThreads(options, threads))
         try check(a.SetSessionGraphOptimizationLevel(options, ORT_ENABLE_ALL))
-        try check(a.CreateSession(env, directory.appending(path: "url_cleaner_int8.onnx").path, options, &session))
+        try check(a.CreateSession(env, directory.appending(path: "url_cleaner.onnx").path, options, &session))
         try check(a.CreateCpuMemoryInfo(OrtArenaAllocator, OrtMemTypeDefault, &memory))
     }
 
@@ -54,9 +54,10 @@ public final class URLModel {
         return [tokenizer.cls] + head + param + [tokenizer.sep]
     }
 
-    /// Probability that each parameter is tracking. One run per parameter: the INT8 model quantizes
-    /// activations over the whole batch, so in a batch one parameter's score moves with its neighbours
-    /// (by up to 0.08 on browser-guard's real URLs). Alone, it matches Python to 1e-3.
+    /// Probability that each parameter is tracking. One run per parameter, so a score never depends on
+    /// the other parameters in the link or their padding.
+    // FP32 on purpose: the INT8 file scored 91 of 505 test parameters differently on GitHub's Apple
+    // silicon runners (by up to 0.99) than on an M4, because ONNX Runtime picks INT8 kernels by CPU.
     public func scores(url: String, params: [(key: String, value: String)]) throws -> [Double] {
         try params.map { try probabilities([input(url: url, key: $0.key, value: $0.value)])[0] }
     }

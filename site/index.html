@@ -35,7 +35,7 @@
 
       <div class="get">
         <a class="download" href="https://github.com/Gitguy268/linkclean/releases/download/v0.1.0/LinkClean-0.1.0-macos-arm64.zip">Download for Mac</a>
-        <p class="fine">Apple silicon, macOS 14 or later, 39 MB.</p>
+        <p class="fine">Apple silicon, macOS 14 or later, 133 MB.</p>
         <div class="brew">
           <code id="brew">brew install --cask gitguy268/tap/linkclean</code>
           <button type="button" id="copy-brew">Copy</button>
@@ -73,13 +73,13 @@
   </footer>
 
   <script>
-    // Scores come from the app's model (url_cleaner INT8), one run per parameter, as the app runs it.
+    // Scores come from the app's model (url_cleaner FP32), one run per parameter, as the app runs it.
     const examples = [
       ["https://shop.example.com/c/laptops", [["sort=price_asc", 0.0], ["gclid=Cj0KCQiA4ZqrBhD7ARIsAH4", 1.0], ["utm_source=newsletter", 1.0], ["utm_medium=email", 1.0]]],
       ["https://www.youtube.com/watch", [["v=dQw4w9WgXcQ", 0.0], ["t=42s", 0.0], ["si=Xk9YZ7O3J6fA0PEP", 1.0]]],
       ["https://news.example.org/2026/12/winter-storms", [["utm_source=twitter", 1.0], ["utm_campaign=share", 1.0], ["page=2", 0.0]]],
       ["https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT", [["si=a3f9c1e2b7d04e5a", 1.0], ["context=spotify%3Aplaylist%3A37i9dQZF1DXcBWIGoYBM5M", 0.0]]],
-      ["https://www.amazon.com/dp/B0C1234567", [["ref=ppx_yo2ov_dt_b_fed_asin_title", 0.98], ["th=1", 0.0], ["psc=1", 0.0]]],
+      ["https://www.amazon.com/dp/B0C1234567", [["ref=ppx_yo2ov_dt_b_fed_asin_title", 1.0], ["th=1", 0.0], ["psc=1", 0.0]]],
       ["https://www.instagram.com/p/C9xYz12AbCd/", [["igsh=MWQ1ZGUxMzBkMA==", 1.0]]],
     ];
     const link = document.getElementById("link");

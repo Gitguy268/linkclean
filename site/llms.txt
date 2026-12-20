@@ -1,6 +1,6 @@
 # LinkClean
 
-> A macOS menu bar app that strips tracking parameters from every link you copy. A small AI model (Browser Guard's url_cleaner, an Ettin encoder fine-tune, INT8 ONNX) scores each query parameter on the Mac; parameters scoring 0.5 or more are removed. Keys that look like sign-in or download secrets are never removed. Undo restores the original link. No network requests.
+> A macOS menu bar app that strips tracking parameters from every link you copy. A small AI model (Browser Guard's url_cleaner, an Ettin encoder fine-tune, FP32 ONNX) scores each query parameter on the Mac; parameters scoring 0.5 or more are removed. Keys that look like sign-in or download secrets are never removed. Undo restores the original link. No network requests.
 
 - [Source and README](https://github.com/Gitguy268/linkclean): install, how it works, results, limits
 - [Releases](https://github.com/Gitguy268/linkclean/releases): signed ad hoc zip for Apple silicon, macOS 14+

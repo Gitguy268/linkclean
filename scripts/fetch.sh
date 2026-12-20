@@ -32,7 +32,7 @@ while read -r file sha; do
   [ -f "$model/$file" ] && echo "$sha  $model/$file" | shasum -a 256 -c - >/dev/null 2>&1 && continue
   get "https://huggingface.co/Lucasgitguy-co/browser-guard/resolve/$hf_rev/url_cleaner/$file" "$model/$file" "$sha"
 done <<EOF
-url_cleaner_int8.onnx 9fea48bc386d144005bd23eea9fcef4caf0d853f0ed26275c280e7913bdd8e8a
+url_cleaner.onnx c2f8a80dfc64529f2dfe1dabbba284b73755b971ed72842050e85218510e9ac5
 tokenizer.json 6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30
 guard.json 7410efbf4f85eb76162b0eefb29a793ccda3a456429e0de76436e7caeebcf933
 EOF
