@@ -1,0 +1,22 @@
+LinkClean
+Copyright 2026 Lucas Van De Weerd
+
+The app code is under the MIT License (see LICENSE). The release app also carries
+the following, each under its own licence.
+
+URL model
+  url_cleaner from Browser Guard (https://github.com/Gitguy268/browser-guard,
+  https://huggingface.co/Lucasgitguy-co/browser-guard), Copyright 2026 Lucas Van De Weerd,
+  Apache License 2.0 (licenses/Apache-2.0.txt, LICENSE-url-cleaner in the app).
+  It is a fine-tune of ettin-encoder-32m by the JHU CLSP group
+  (https://huggingface.co/jhu-clsp/ettin-encoder-32m), MIT License.
+  scripts/fetch.sh downloads it; it is not in this repository.
+  Tests/fixtures/parity.json holds URLs from Browser Guard's hand-written dev and test sets
+  (Apache License 2.0).
+
+ONNX Runtime
+  onnxruntime 1.32.0 (https://github.com/microsoft/onnxruntime), Copyright (c) Microsoft
+  Corporation, MIT License (LICENSE-onnxruntime in the app). scripts/fetch.sh downloads it.
+
+Site and brand names in the examples and screenshots are there only as realistic
+examples. LinkClean is not affiliated with any of them.

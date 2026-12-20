@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Cache ONNX Runtime and the model
+        uses: actions/cache@v6
+        with:
+          path: Vendor
+          key: vendor-${{ hashFiles('scripts/fetch.sh') }}
+      - name: Fetch ONNX Runtime and the model
+        run: scripts/fetch.sh
+      - name: Test
+        run: swift test
+      - name: Build the app
+        run: scripts/bundle.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: LinkClean-macos-arm64
+          path: dist/*.zip
+          retention-days: 14
+
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --exclude 'gitguy268\.github\.io/linkclean' --exclude 'github\.com/Gitguy268/linkclean/(issues/new|security/advisories/new|releases)' README.md CONTRIBUTING.md SECURITY.md NOTICE site/index.html

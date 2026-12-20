@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Tag matches VERSION
+        run: test "v$(cat VERSION)" = "$GITHUB_REF_NAME"
+      - name: Fetch ONNX Runtime and the model
+        run: scripts/fetch.sh
+      - name: Test
+        run: swift test
+      - name: Build the app
+        run: scripts/bundle.sh
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          zip="LinkClean-$(cat ../VERSION)-macos-arm64.zip"
+          shasum -a 256 "$zip" > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" "$zip" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" \
+            --title "LinkClean $(cat ../VERSION)" --notes-file ../CHANGELOG.md --verify-tag

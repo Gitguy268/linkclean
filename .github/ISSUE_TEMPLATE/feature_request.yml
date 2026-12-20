@@ -1,0 +1,10 @@
+name: Idea
+description: Suggest a change
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like LinkClean to do?
+    validations:
+      required: true

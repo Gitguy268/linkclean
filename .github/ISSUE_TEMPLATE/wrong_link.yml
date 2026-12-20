@@ -1,0 +1,26 @@
+name: Wrong link
+description: LinkClean stripped something a link needs, or kept a tracker
+labels: [bug]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: The link you copied
+      description: Remove tokens, email addresses and anything private first.
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: What LinkClean made of it
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What it should be
+  - type: input
+    id: version
+    attributes:
+      label: LinkClean and macOS version
+      placeholder: LinkClean 0.1.0, macOS 27.2
